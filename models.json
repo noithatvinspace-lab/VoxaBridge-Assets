@@ -1,0 +1,34 @@
+{
+  "vi.tzf.gz": [
+    "https://github.com/noithatvinspace-lab/VoxaBridge-Assets/releases/download/models-v1/vi.tzf.gz",
+    "57435cb0ccc03aabd571b15fe550dcb5474f7abc75d4e7f541aaa7d5cf6d25fe"
+  ],
+  "en-es-it-pt.tzf.gz": [
+    "https://github.com/noithatvinspace-lab/VoxaBridge-Assets/releases/download/models-v1/en-es-it-pt.tzf.gz",
+    "7f2dcfcf16abd076769291aff538afa48ae08697c1ec69b90c7b9896f28b2e20"
+  ],
+  "fr-de.tzf.gz": [
+    "https://github.com/noithatvinspace-lab/VoxaBridge-Assets/releases/download/models-v1/fr-de.tzf.gz",
+    "bad824503ae2250abab9004e36e863746e540209e01200a2294314e185a6b226"
+  ],
+  "zh.tzf.gz": [
+    "https://github.com/noithatvinspace-lab/VoxaBridge-Assets/releases/download/models-v1/zh.tzf.gz",
+    "533cd1ccf30fc6f4e0308dfa81f80f0323bacc51a927c1850a24e7a8e176bb59"
+  ],
+  "ja.tzf.gz": [
+    "https://github.com/noithatvinspace-lab/VoxaBridge-Assets/releases/download/models-v1/ja.tzf.gz",
+    "a45ae9ceefd835f445129186d305162ee40a2c7603b2c8bd762e4a51cbb303d7"
+  ],
+  "silero_vad.onnx.gz": [
+    "https://github.com/noithatvinspace-lab/VoxaBridge-Assets/releases/download/models-v1/silero_vad.onnx.gz",
+    "4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13"
+  ],
+  "tinyasr.dll": [
+    "https://github.com/noithatvinspace-lab/VoxaBridge-Assets/releases/download/models-v1/tinyasr.dll",
+    "560b7eb5ddf37516894171f6ea3c9fc37c659de3cf9f241b3a450cb8acb18e6d"
+  ],
+  "model.gguf": [
+    "https://github.com/noithatvinspace-lab/VoxaBridge-Assets/releases/download/models-v1/model.gguf",
+    "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+  ]
+}
