@@ -1,0 +1,37 @@
+name: Publish verified model files
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  models:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify upstream files
+        run: |
+          $list=Get-Content -Raw models.json | ConvertFrom-Json
+          mkdir pack
+          foreach ($item in $list.psobject.Properties) {
+            $name=$item.Name
+            if ($name -notmatch '^(vi|zh|ja|en-es-it-pt|fr-de)\.tzf\.gz$|^silero_vad\.onnx\.gz$|^tinyasr\.dll$|^model\.gguf$') {throw 'Unexpected model'}
+            if ($name -eq 'tinyasr.dll') {
+              Copy-Item bin/tinyasr.dll pack/
+            } else {
+              $url="https://huggingface.co/TelegramMessenger/TinyASR/resolve/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models/$name"
+              if ($name -eq 'model.gguf') {$url='https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf'}
+              curl.exe -q -fsSL --retry 3 -o pack/$name $url
+              if ($LASTEXITCODE) {throw $name}
+            }
+            if ((Get-FileHash pack/$name).Hash -ne $item.Value[1]) {throw "SHA256 $name"}
+          }
+          if ((Get-ChildItem pack).Count -ne 8) {throw 'Incomplete inventory'}
+          Copy-Item Apache-2.txt,Silero-VAD.txt,TinyASR.md,TinyASR-LICENSE.txt,README.md,models.json pack/
+      - name: Publish verified files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $files=(Get-ChildItem pack -File).FullName
+          gh release create models-v1 @files --title "TinyASR and Qwen models v1" --notes-file README.md --target $env:GITHUB_SHA
