@@ -1,0 +1,37 @@
+name: Verify Whisper and PhoWhisper Base
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch verified assets
+        run: |
+          mkdir pack
+          cp Whisper-MIT.txt PhoWhisper-BSD.txt pack/
+          cd pack
+          curl -fsSL --retry 3 'https://huggingface.co/Systran/faster-whisper-base/resolve/main/config.json' -o base--config.json
+          echo '56a6d8110d311f19c8f0471e562832c7527f146b567275bfca59fcf7c184da9a  base--config.json' | sha256sum -c -
+          curl -fsSL --retry 3 'https://huggingface.co/Systran/faster-whisper-base/resolve/main/tokenizer.json' -o base--tokenizer.json
+          echo 'fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab  base--tokenizer.json' | sha256sum -c -
+          curl -fsSL --retry 3 'https://huggingface.co/Systran/faster-whisper-base/resolve/main/model.bin' -o base--model.bin
+          echo 'd01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9  base--model.bin' | sha256sum -c -
+          curl -fsSL --retry 3 'https://huggingface.co/Systran/faster-whisper-base/resolve/main/vocabulary.txt' -o base--vocabulary.txt
+          echo '34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913  base--vocabulary.txt' | sha256sum -c -
+          curl -fsSL --retry 3 'https://huggingface.co/diepho/PhoWhisper-base-ct2/resolve/1b2bbb10f8b97639cd602a7bd44281e9ff1e2097/config.json' -o phobase--config.json
+          echo '56a6d8110d311f19c8f0471e562832c7527f146b567275bfca59fcf7c184da9a  phobase--config.json' | sha256sum -c -
+          curl -fsSL --retry 3 'https://huggingface.co/diepho/PhoWhisper-base-ct2/resolve/1b2bbb10f8b97639cd602a7bd44281e9ff1e2097/model.bin' -o phobase--model.bin
+          echo 'fb53f635f3a7609f1e7c5c34d5a3f7e11734b8e60bb6c4d2848644f87f67f1ea  phobase--model.bin' | sha256sum -c -
+          curl -fsSL --retry 3 'https://huggingface.co/diepho/PhoWhisper-base-ct2/resolve/1b2bbb10f8b97639cd602a7bd44281e9ff1e2097/vocabulary.json' -o phobase--vocabulary.json
+          echo '5ad28279db5e546349708b9a74736e2c018737ac5a600f1048f1f26c99b85b47  phobase--vocabulary.json' | sha256sum -c -
+          curl -fsSL --retry 3 'https://huggingface.co/mrdoanit/PhoWhisper-small-ct2-int8/resolve/b22e27c9824bf6b02149606be8c4411ceb5dd59f/tokenizer.json' -o phobase--tokenizer.json
+          echo 'c218b12acbc2168cad951ae8a8c8d345df09dfa63b787214d4ac27762170fd7b  phobase--tokenizer.json' | sha256sum -c -
+
+      - name: Publish model files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create asr-base-v1 pack/* --title "PhoWhisper Base and Whisper Base" --notes "VinAI PhoWhisper Base (diepho CTranslate2 conversion, mrdoanit tokenizer), OpenAI Whisper Base (Systran conversion). Unmodified files. BSD and MIT licenses included."
